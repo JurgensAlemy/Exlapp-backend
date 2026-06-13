@@ -1,0 +1,25 @@
+# Entornos virtuales
+venv/
+env/
+.venv/
+
+# Archivos compilados de Python
+__pycache__/
+*.pyc
+*.pyo
+
+# Archivos de configuración y secretos (¡NUNCA LOS SUBAS!)
+.env
+secrets.json
+
+# Logs y bases de datos locales
+*.log
+*.sqlite3
+*.db
+
+# Caché de herramientas (pytest, mypy, etc)
+.pytest_cache/
+.mypy_cache/
+
+# Si levantas servicios con Docker, ignora carpetas de volúmenes locales
+.docker-data/
