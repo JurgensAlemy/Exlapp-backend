@@ -82,3 +82,16 @@ def delete_user(user_id: int, admin: User = Depends(require_admin), db: Session 
     db.delete(user)
     db.commit()
     return {"message": "Usuario eliminado"}
+
+@router.put("/{user_id}/role")
+async def change_role(user_id: int, body: dict, db: Session = Depends(get_db), current_user = Depends(get_current_user)):
+    if current_user.email != "admin@exlapp.com":
+        raise HTTPException(status_code=403, detail="Solo el super admin puede cambiar roles")
+    user = db.query(User).filter(User.id == user_id).first()
+    if not user:
+        raise HTTPException(status_code=404, detail="Usuario no encontrado")
+    if user.email == "admin@exlapp.com":
+        raise HTTPException(status_code=403, detail="No puedes modificar al super admin")
+    user.role = body.get("role", user.role)
+    db.commit()
+    return {"ok": True}
